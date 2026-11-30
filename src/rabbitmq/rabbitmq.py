@@ -35,7 +35,7 @@ class RabbitMQ:
     async def connect(self) -> None:
         conn = await aio_pika.connect_robust(self.url)
         channel = await conn.channel()
-        await self.channel.set_qos(prefetch_count=self.prefetch)
+        await channel.set_qos(prefetch_count=self.prefetch)
         self._conn, self._channel = conn, channel
 
     async def close(self) -> None:
@@ -90,7 +90,7 @@ class RabbitMQ:
         queue = await self.channel.declare_queue(
             queue_name or "",
             durable=queue_name is not None,
-            exclusive=queue_name is not None,
+            exclusive=queue_name is None,
         )
 
         for exchange, key in bindings:
@@ -110,7 +110,7 @@ class RabbitMQ:
     async def unsubscribe(self, tag: str) -> None:
         for item in self._consumers:
             queue, t = item
-        if t == tag:
-            await queue.cancel(t)
-            self._consumers.remove(item)
-            return
+            if t == tag:
+                await queue.cancel(t)
+                self._consumers.remove(item)
+                return

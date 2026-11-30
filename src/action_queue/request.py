@@ -1,0 +1,20 @@
+from collections.abc import Callable
+from typing import Any, cast
+
+from reactivex import Observable, operators as ops
+from actions.sensors import SensorAction, SensorResAction
+
+
+def of_res(
+    req_id: int,
+) -> Callable[[Observable[SensorAction]], Observable[SensorResAction]]:
+    def is_res(a: Any) -> bool:
+        return a["req_type"] == "RES" and a["req_id"] == req_id
+
+    def operator(source: Observable[SensorAction]) -> Observable[SensorResAction]:
+        return cast(
+            Observable[SensorResAction],
+            source.pipe(ops.filter(is_res), ops.first()),
+        )
+
+    return operator
