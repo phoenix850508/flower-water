@@ -1,12 +1,7 @@
-from typing import Literal, TypedDict
+from typing import TypedDict
 
 
 class MoistureReading(TypedDict):
-    plant_id: int
-    moisture: float
-
-
-class ReadMoistureAction(TypedDict):
-    type: Literal["READ_MOISTURE"]
+    type: str
     plant_id: int
     moisture: float

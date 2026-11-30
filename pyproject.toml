@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "aio-pika>=10.2.2",
+    "asyncio>=4.0.0",
     "gpiozero>=2.0.1.post3",
     "lgpio>=0.2.2.0 ; sys_platform == 'linux'",
     "reactivex>=6.1.0",

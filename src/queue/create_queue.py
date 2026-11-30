@@ -1,18 +1,24 @@
-from xml.etree.ElementPath import ops
-
+import asyncio
+from typing import Callable
+from reactivex import Observable
+from actions.sensors import SensorAction, ActionType
 from reactivex.subject import Subject
-from typing import Any, Awaitable, Callable
-from actions.sensors import sensor_action_type
+from reactivex import operators as ops
 
-type DispatchFunc = Callable[[sensor_action_type], Awaitable[None]]
-type GetActionFunc = Callable[[], Awaitable[sensor_action_type]]
+type DispatchFunc = Callable[[SensorAction | list[SensorAction]], None]
+type GetActionFunc = Callable[..., Observable[SensorAction]]
 
 
-def create_queue():
-    subject = Subject()
+def create_queue(subject: Subject[SensorAction]) -> DispatchFunc | GetActionFunc:
 
-    def dispatch(action: sensor_action_type) -> DispatchFunc:
-        return subject.on_next(action)
+    def get_dispatcher(types: list[ActionType]) -> DispatchFunc:
+        def dispatch(actions: SensorAction | list[SensorAction]) -> None:
+            for a in actions if isinstance(actions, list) else [actions]:
+                assert types == "*" or types in types, f"{a[type]} 不在 dispatch 白名單"
+                asyncio.get_running_loop().call_soon(subject.on_next, a)
+                return dispatch
 
-    def get_action() -> GetActionFunc:
-        return subject.pipe(ops.first()).to_future()
+    def get_action(types: list[ActionType]) -> GetActionFunc:
+        return subject.pipe(ops.filter(lambda a: a["type"] in types))
+
+    return get_dispatcher, get_action
