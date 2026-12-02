@@ -26,7 +26,7 @@ class RabbitMQ:
         self._channel: AbstractChannel | None = None
         self.prefetch = prefetch
         self.in_queue: AbstractQueue | None = None
-        self.out_queue: AbstractQueue | None = None
+        self.consumed_queue: AbstractQueue | None = None
         self._exchanges: dict[str, AbstractExchange] = {}
         self.exchange_type = exchange_type
         self._consumers: list[tuple[AbstractQueue, str]] = []
@@ -67,12 +67,17 @@ class RabbitMQ:
         return self._exchanges[name]
 
     # ---- publish ----
-    async def publish(self, exchange: str, routing_key: str, payload: Any) -> None:
-        ex = await self.get_exchange(exchange)
-        msg = aio_pika.Message(
-            body=json.dumps(payload).encode(), content_type="application/json"
-        )
-        await ex.publish(msg, routing_key=routing_key)
+    async def publish(self, bindings: Iterable[tuple[str, str]], payload: Any) -> None:
+        """
+        bindings: [(exchange, routing_key), ...]，同一份 payload 會送到每一組
+        注意：publish 的 routing_key 應該是具體的值，例如 "sensor.1.res"，
+        "*"、"#" 這類萬用字元只在 subscribe 的 binding 才有意義
+        """
+        body = json.dumps(payload).encode()
+        for exchange, routing_key in bindings:
+            ex = await self.get_exchange(exchange)
+            msg = aio_pika.Message(body=body, content_type="application/json")
+            await ex.publish(msg, routing_key=routing_key)
 
     # ---- subscribe ----
     async def subscribe(
@@ -94,6 +99,7 @@ class RabbitMQ:
         )
 
         for exchange, key in bindings:
+            await self.get_exchange(exchange)  # 確保 exchange 已經建立
             await queue.bind(exchange, routing_key=key)
 
         async def on_message(msg: aio_pika.abc.AbstractIncomingMessage) -> None:

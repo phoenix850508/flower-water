@@ -7,7 +7,16 @@ class GpioOutput(TypedDict):
     output: Literal["HIGH", "LOW"]
 
 
-class GpioInput(TypedDict):
+class GpioRequest(TypedDict):
     type: str
+    req_id: int
+    req_type: Literal["REQ"]
+    gpio_pin: int
+
+
+class GpioInputReading(TypedDict):
+    type: str
+    req_id: int
+    req_type: Literal["RES"]
     gpio_pin: int
     input: Literal["HIGH", "LOW"]

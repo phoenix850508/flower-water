@@ -9,7 +9,7 @@ def of_res(
     req_id: int,
 ) -> Callable[[Observable[SensorAction]], Observable[SensorResAction]]:
     def is_res(a: Any) -> bool:
-        return a["req_type"] == "RES" and a["req_id"] == req_id
+        return a.get("req_type") == "RES" and a.get("req_id") == req_id
 
     def operator(source: Observable[SensorAction]) -> Observable[SensorResAction]:
         return cast(
