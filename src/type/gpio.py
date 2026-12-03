@@ -19,4 +19,4 @@ class GpioInputReading(TypedDict):
     req_id: int
     req_type: Literal["RES"]
     gpio_pin: int
-    input: Literal["HIGH", "LOW"]
+    value: Literal["HIGH", "LOW"]

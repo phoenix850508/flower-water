@@ -1,8 +1,17 @@
-from gpiozero import MCP3008
+import asyncio
 import logging
-import time
+import os
 
-QUEUE = "moisture"
+from reactivex.subject import Subject
+
+from action_queue.create_queue import create_queue
+from actions.sensors import SensorAction
+from rabbitmq.rabbit_client import RabbitMQ
+from rabbitmq.rabbit_queue import RabbitQueue
+from service.gpio_manager import GpioManager
+from service.moisture_manager import MoistureManager
+
+RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost/")
 
 logging.basicConfig(
     filename="moisture_sensor.log",
@@ -12,10 +21,47 @@ logging.basicConfig(
 )
 
 
-moisture = MCP3008(0)
+async def main() -> None:
+    subject: Subject[SensorAction] = Subject()
+    get_dispatcher, get_action, get_sender = create_queue(subject)
+
+    moisture = MoistureManager(
+        dispatch=get_dispatcher(["READ_MOISTURE"]),
+        send=get_sender([]),
+        actions=get_action(["REQUEST_MOISTURE"]),
+    )
+    gpio = GpioManager(
+        dispatch=get_dispatcher(["READ_GPIO_INPUT"]),
+        send=get_sender([]),
+        actions=get_action(["REQUEST_GPIO_INPUT"]),
+    )
+
+    rb_client = RabbitMQ(RABBITMQ_URL)
+    rabbit_queue = RabbitQueue(
+        rb_client=rb_client,
+        actions=get_action(),
+        dispatch=get_dispatcher(["GPIO_OUTPUT"]),
+        send=get_sender(["REQUEST_MOISTURE", "REQUEST_GPIO_INPUT"]),
+        req_routes={
+            "moisture.req": "REQUEST_MOISTURE",
+            "gpio.req": "REQUEST_GPIO_INPUT",
+        },
+        output_routes={
+            "gpio.output": "GPIO_OUTPUT",
+        },
+    )
+
+    # managers 要先訂閱 subject，RabbitQueue 收到 request 時才有人回應
+    moisture.start()
+    gpio.start()
+
+    try:
+        await rabbit_queue.start()
+        logging.info("flower-water started")
+        await asyncio.Future()
+    finally:
+        await rb_client.close()
 
 
-while True:
-    time.sleep(10)
-
-    logging.info(f"Moisture: {3300 * moisture.value:.3f} mV")
+if __name__ == "__main__":
+    asyncio.run(main())

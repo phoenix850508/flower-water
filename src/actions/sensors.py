@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, Literal
+from typing import Any, Literal, cast
 from type.moisture import MoistureReading, MoistureRequest
 from type.gpio import GpioInputReading, GpioOutput, GpioRequest
 from type.response import ResponseError
@@ -27,7 +27,7 @@ SensorAction = (
 def action_creator[T](_shape: type[T], action_type: ActionType) -> Callable[[Any], T]:
     # 利用 [T] 去推斷 data shape，所有 action 可以利用 _shape 去做檢查沒有帶入的參數
     def create(data: Any) -> T:
-        return {**data, "type": action_type}
+        return cast(T, {**data, "type": action_type})
 
     return create
 

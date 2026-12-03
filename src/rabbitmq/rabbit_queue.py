@@ -1,9 +1,15 @@
 import asyncio
 import logging
-from typing import Any
+from typing import Any, cast
 from reactivex import Observable
 from action_queue.create_queue import DispatchFunc, SendFunc
-from actions.sensors import ActionType, SensorAction, create_action, response_error
+from actions.sensors import (
+    ActionType,
+    SensorAction,
+    SensorReqAction,
+    create_action,
+    response_error,
+)
 from rabbitmq.rabbit_client import RabbitMQ
 
 REQ_EX = "REQ_EX"
@@ -43,7 +49,7 @@ class RabbitQueue:
     async def _on_req(self, payload: Any, routing_key: str):
         res_publish = [(RES_EX, routing_key)]
         try:
-            req = create_action(self.req_routes[routing_key], payload)
+            req = cast(SensorReqAction, create_action(self.req_routes[routing_key], payload))
             res = await self.send(req)
             await self.rb_client.publish(res_publish, res)
         except Exception as e:
