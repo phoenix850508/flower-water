@@ -29,6 +29,7 @@ class GpioManager:
 
     def start(self) -> None:
         self._on_response(self._get_gpio_value)
+        self._on_output()
 
     def _get_gpio_value(self, req: GpioRequest) -> GpioLevel:
         gpio_pin: int = req["gpio_pin"]
@@ -53,13 +54,17 @@ class GpioManager:
             ),
         ).subscribe()
 
-    def output_gpio(self, gpio_output: GpioOutput):
+    def _on_output(self):
+        self.actions.pipe(_of_gpio_output()).subscribe(on_next=self._output_gpio)
+
+    def _output_gpio(self, gpio_output: GpioOutput):
         relay = OutputDevice(
             gpio_output["gpio_pin"], active_high=True, initial_value=False
         )
         relay.on()
         time.sleep(GPIO_OUTPUT_TIMER)
         relay.off()
+        relay.close()
 
 
 def _of_gpio_request() -> Callable[[Observable[SensorAction]], Observable[GpioRequest]]:
@@ -76,5 +81,15 @@ def _of_gpio_request() -> Callable[[Observable[SensorAction]], Observable[GpioRe
             Observable[GpioRequest],
             source.pipe(ops.filter(is_gpio_req)),
         )
+
+    return operator
+
+
+def _of_gpio_output() -> Callable[[Observable[SensorAction]], Observable[GpioOutput]]:
+    def is_gpio_output(action: SensorAction) -> bool:
+        return action.get("type") == "GPIO_OUTPUT"
+
+    def operator(source: Observable[SensorAction]) -> Observable[GpioOutput]:
+        return cast(Observable[GpioOutput], source.pipe(ops.filter(is_gpio_output)))
 
     return operator

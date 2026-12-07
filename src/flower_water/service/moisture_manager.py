@@ -8,6 +8,9 @@ from flower_water.actions.sensors import SensorAction, moisture_reading
 from flower_water.type.moisture import MoistureRequest
 from reactivex import Observable, operators as ops
 
+DRY_MV = 2800  # 空氣中的讀值
+WET_MV = 1300  # 水中的讀值
+
 
 class MoistureManager:
 
@@ -26,7 +29,12 @@ class MoistureManager:
 
     def _get_moisture_value(self, req: MoistureRequest) -> float:
         moisture_chan: int = req["plant_id"]
-        return 3300 * MCP3008(moisture_chan).value
+        mv = 3300 * MCP3008(moisture_chan).value
+        return self.to_percent(mv)
+
+    def to_percent(self, mv: float) -> float:
+        pct = (DRY_MV - mv) / (DRY_MV - WET_MV) * 100
+        return max(0.0, min(100.0, pct))
 
     def _on_response(self, read_moisture: Callable[[MoistureRequest], float]):
         self.actions.pipe(
