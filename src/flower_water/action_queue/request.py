@@ -2,7 +2,7 @@ from collections.abc import Callable
 from typing import Any, cast
 
 from reactivex import Observable, operators as ops
-from actions.sensors import SensorAction, SensorResAction
+from flower_water.actions.sensors import SensorAction, SensorResAction
 
 
 def of_res(

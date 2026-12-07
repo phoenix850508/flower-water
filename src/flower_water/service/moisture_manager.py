@@ -3,9 +3,9 @@ from typing import cast
 
 from gpiozero import MCP3008
 
-from action_queue.create_queue import DispatchFunc, SendFunc
-from actions.sensors import SensorAction, moisture_reading
-from type.moisture import MoistureRequest
+from flower_water.action_queue.create_queue import DispatchFunc, SendFunc
+from flower_water.actions.sensors import SensorAction, moisture_reading
+from flower_water.type.moisture import MoistureRequest
 from reactivex import Observable, operators as ops
 
 

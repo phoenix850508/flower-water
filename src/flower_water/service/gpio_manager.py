@@ -5,9 +5,9 @@ from typing import Literal, cast
 from gpiozero import DigitalInputDevice
 from reactivex import Observable, operators as ops
 
-from action_queue.create_queue import DispatchFunc, SendFunc
-from actions.sensors import SensorAction, gpio_input_reading
-from type.gpio import GpioOutput, GpioRequest
+from flower_water.action_queue.create_queue import DispatchFunc, SendFunc
+from flower_water.actions.sensors import SensorAction, gpio_input_reading
+from flower_water.type.gpio import GpioOutput, GpioRequest
 
 from gpiozero import OutputDevice
 import time

@@ -5,12 +5,12 @@ import uuid
 
 from reactivex.subject import Subject
 
-from action_queue.create_queue import SendFunc, create_queue
-from actions.sensors import SensorAction, moisture_request
-from rabbitmq.rabbit_client import RabbitMQ
-from rabbitmq.rabbit_queue import RabbitQueue
-from service.gpio_manager import GpioManager
-from service.moisture_manager import MoistureManager
+from flower_water.action_queue.create_queue import SendFunc, create_queue
+from flower_water.actions.sensors import SensorAction, moisture_request
+from flower_water.rabbitmq.rabbit_client import RabbitMQ
+from flower_water.rabbitmq.rabbit_queue import RabbitQueue
+from flower_water.service.gpio_manager import GpioManager
+from flower_water.service.moisture_manager import MoistureManager
 
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost/")
 POLL_INTERVAL = 60  # 秒
@@ -83,5 +83,9 @@ async def poll_moisture(send: SendFunc, plant_id: int) -> None:
         await asyncio.sleep(POLL_INTERVAL)
 
 
-if __name__ == "__main__":
+def run() -> None:
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    run()

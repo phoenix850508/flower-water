@@ -2,15 +2,15 @@ import asyncio
 import logging
 from typing import Any, cast
 from reactivex import Observable
-from action_queue.create_queue import DispatchFunc, SendFunc
-from actions.sensors import (
+from flower_water.action_queue.create_queue import DispatchFunc, SendFunc
+from flower_water.actions.sensors import (
     ActionType,
     SensorAction,
     SensorReqAction,
     create_action,
     response_error,
 )
-from rabbitmq.rabbit_client import RabbitMQ
+from flower_water.rabbitmq.rabbit_client import RabbitMQ
 
 REQ_EX = "REQ_EX"
 RES_EX = "RES_EX"

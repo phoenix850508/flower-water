@@ -2,8 +2,8 @@ import asyncio
 from collections.abc import Awaitable
 from typing import Callable, Literal
 from reactivex import Observable
-from actions.sensors import SensorAction, ActionType, SensorReqAction, SensorResAction
-from action_queue.request import of_res
+from flower_water.actions.sensors import SensorAction, ActionType, SensorReqAction, SensorResAction
+from flower_water.action_queue.request import of_res
 from reactivex.subject import Subject
 from reactivex import operators as ops
 

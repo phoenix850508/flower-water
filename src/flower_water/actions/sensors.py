@@ -1,8 +1,8 @@
 from collections.abc import Callable
 from typing import Any, Literal, cast
-from type.moisture import MoistureReading, MoistureRequest
-from type.gpio import GpioInputReading, GpioOutput, GpioRequest
-from type.response import ResponseError
+from flower_water.type.moisture import MoistureReading, MoistureRequest
+from flower_water.type.gpio import GpioInputReading, GpioOutput, GpioRequest
+from flower_water.type.response import ResponseError
 
 ActionType = Literal[
     "REQUEST_MOISTURE",

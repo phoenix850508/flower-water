@@ -13,5 +13,9 @@ dependencies = [
     "spidev>=3.8; sys_platform == 'linux'",
 ]
 
-[tool.uv]
-package = false
+[project.scripts]
+flower-water = "flower_water.__main__:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
