@@ -7,9 +7,13 @@ from reactivex import Observable, operators as ops
 
 from action_queue.create_queue import DispatchFunc, SendFunc
 from actions.sensors import SensorAction, gpio_input_reading
-from type.gpio import GpioRequest
+from type.gpio import GpioOutput, GpioRequest
+
+from gpiozero import OutputDevice
+import time
 
 GpioLevel = Literal["HIGH", "LOW"]
+GPIO_OUTPUT_TIMER = 10
 
 
 class GpioManager:
@@ -28,9 +32,7 @@ class GpioManager:
 
     def _get_gpio_value(self, req: GpioRequest) -> GpioLevel:
         gpio_pin: int = req["gpio_pin"]
-        gpio_level: GpioLevel = (
-            "HIGH" if DigitalInputDevice(gpio_pin).value else "LOW"
-        )
+        gpio_level: GpioLevel = "HIGH" if DigitalInputDevice(gpio_pin).value else "LOW"
         logging.info("PIN %d: %s", gpio_pin, gpio_level)
         return gpio_level
 
@@ -51,10 +53,16 @@ class GpioManager:
             ),
         ).subscribe()
 
+    def output_gpio(self, gpio_output: GpioOutput):
+        relay = OutputDevice(
+            gpio_output["gpio_pin"], active_high=True, initial_value=False
+        )
+        relay.on()
+        time.sleep(GPIO_OUTPUT_TIMER)
+        relay.off()
 
-def _of_gpio_request() -> (
-    Callable[[Observable[SensorAction]], Observable[GpioRequest]]
-):
+
+def _of_gpio_request() -> Callable[[Observable[SensorAction]], Observable[GpioRequest]]:
     def is_gpio_req(req_action: SensorAction) -> bool:
         return (
             req_action.get("type") == "REQUEST_GPIO_INPUT"

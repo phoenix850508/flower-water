@@ -1,17 +1,19 @@
 import asyncio
 import logging
 import os
+import uuid
 
 from reactivex.subject import Subject
 
-from action_queue.create_queue import create_queue
-from actions.sensors import SensorAction
+from action_queue.create_queue import SendFunc, create_queue
+from actions.sensors import SensorAction, moisture_request
 from rabbitmq.rabbit_client import RabbitMQ
 from rabbitmq.rabbit_queue import RabbitQueue
 from service.gpio_manager import GpioManager
 from service.moisture_manager import MoistureManager
 
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost/")
+POLL_INTERVAL = 60  # 秒
 
 logging.basicConfig(
     filename="moisture_sensor.log",
@@ -58,9 +60,27 @@ async def main() -> None:
     try:
         await rabbit_queue.start()
         logging.info("flower-water started")
-        await asyncio.Future()
+        # 定時輪詢會一直跑，同時也讓 main() 不會結束（取代原本的 asyncio.Future()）
+        await poll_moisture(get_sender(["REQUEST_MOISTURE"]), plant_id=0)
     finally:
         await rb_client.close()
+
+
+async def poll_moisture(send: SendFunc, plant_id: int) -> None:
+    while True:
+        req = moisture_request(
+            {
+                "req_id": uuid.uuid4().hex,
+                "req_type": "REQ",
+                "plant_id": plant_id,
+            }
+        )
+        try:
+            res = await send(req)
+            logging.info("moisture: %s", res)
+        except Exception:
+            logging.exception("讀取濕度失敗: %r", req)
+        await asyncio.sleep(POLL_INTERVAL)
 
 
 if __name__ == "__main__":
