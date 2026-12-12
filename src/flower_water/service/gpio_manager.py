@@ -13,7 +13,7 @@ from gpiozero import OutputDevice
 import time
 
 GpioLevel = Literal["HIGH", "LOW"]
-GPIO_OUTPUT_TIMER = 10
+GPIO_OUTPUT_TIMER = 7
 
 
 class GpioManager:

@@ -14,8 +14,8 @@ from flower_water.service.moisture_manager import MoistureManager
 
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost/")
 POLL_INTERVAL = 10  # 秒
-PUMP_GPIO_PIN = 17  # 繼電器接的腳位，依實際接線修改
 DRY_THRESHOLD_PERCENT = 35  # 濕度低於這個 % 就澆水
+plant_id_map_gpio_pin = {"0": 17, "1": 18, "2": 27, "3": 22, "4": 23}
 
 logging.basicConfig(
     filename="moisture_sensor.log",
@@ -63,11 +63,13 @@ async def main() -> None:
         await rabbit_queue.start()
         logging.info("flower-water started")
         # 定時輪詢會一直跑，同時也讓 main() 不會結束（取代原本的 asyncio.Future()）
-        await poll_moisture(
-            get_sender(["REQUEST_MOISTURE"]),
-            get_dispatcher(["GPIO_OUTPUT"]),
-            plant_id=0,
-        )
+        num_of_plants = len(list(plant_id_map_gpio_pin))
+        for i in range(num_of_plants):
+            await poll_moisture(
+                get_sender(["REQUEST_MOISTURE"]),
+                get_dispatcher(["GPIO_OUTPUT"]),
+                plant_id=i,
+            )
     finally:
         await rb_client.close()
 
@@ -85,13 +87,18 @@ async def poll_moisture(send: SendFunc, dispatch: DispatchFunc, plant_id: int) -
             res = await send(req)
             logging.info("moisture: %s", res)
             if "moisture" in res:
-                water_when_dry(dispatch, res["moisture"], PUMP_GPIO_PIN)
+                plat_id_str = str(plant_id)
+                water_when_dry(
+                    dispatch, res["moisture"], plant_id_map_gpio_pin[plat_id_str]
+                )
         except Exception:
             logging.exception("讀取濕度失敗: %r", req)
         await asyncio.sleep(POLL_INTERVAL)
 
 
-def water_when_dry(dispatch: DispatchFunc, moisture_value: float, gpio_pin: int) -> None:
+def water_when_dry(
+    dispatch: DispatchFunc, moisture_value: float, gpio_pin: int
+) -> None:
     if moisture_value < DRY_THRESHOLD_PERCENT:
         watering = gpio_output({"gpio_pin": gpio_pin, "output": "HIGH"})
         logging.info("土壤太乾 (%.1f%%)，開始澆水", moisture_value)
