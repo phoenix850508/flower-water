@@ -2,14 +2,16 @@ from collections.abc import Callable
 from typing import cast
 
 from gpiozero import MCP3008
+from statistics import median
+import time
 
 from flower_water.action_queue.create_queue import DispatchFunc, SendFunc
 from flower_water.actions.sensors import SensorAction, moisture_reading
 from flower_water.type.moisture import MoistureRequest
 from reactivex import Observable, operators as ops
 
-DRY_MV = 2800  # 空氣中的讀值
-WET_MV = 1300  # 水中的讀值
+DRY_MV = 2336  # 空氣中的讀值
+WET_MV = 1227  # 水中的讀值
 
 
 class MoistureManager:
@@ -27,10 +29,17 @@ class MoistureManager:
     def start(self) -> None:
         self._on_response(self._get_moisture_value)
 
-    def _get_moisture_value(self, req: MoistureRequest) -> float:
-        moisture_chan: int = req["plant_id"]
-        mv = 3300 * MCP3008(moisture_chan).value
-        return self.to_percent(mv)
+    def _get_moisture_value(self, req: MoistureRequest, samples: int = 10) -> float:
+        channel: int = req["plant_id"]
+        return self.to_percent(self._read_mv(channel, samples))
+
+    def _read_mv(self, channel: int, samples: int = 10) -> float:
+        vals = []
+        with MCP3008(channel=channel, max_voltage=3.3) as adc:
+            for _ in range(samples):
+                vals.append(adc.voltage * 1000)
+                time.sleep(0.01)
+        return median(vals)
 
     def to_percent(self, mv: float) -> float:
         pct = (DRY_MV - mv) / (DRY_MV - WET_MV) * 100
