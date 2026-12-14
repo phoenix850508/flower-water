@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import Callable
 import logging
 from typing import Literal, cast
@@ -10,7 +11,6 @@ from flower_water.actions.sensors import SensorAction, gpio_input_reading
 from flower_water.type.gpio import GpioOutput, GpioRequest
 
 from gpiozero import OutputDevice
-import time
 
 GpioLevel = Literal["HIGH", "LOW"]
 GPIO_OUTPUT_TIMER = 7
@@ -26,6 +26,8 @@ class GpioManager:
         self.dispatch = dispatch
         self.send = send
         self.actions = actions
+        self._output_lock = asyncio.Lock()
+        self._pending: dict[int, asyncio.Task[None]] = {}
 
     def start(self) -> None:
         self._on_response(self._get_gpio_value)
@@ -57,14 +59,26 @@ class GpioManager:
     def _on_output(self):
         self.actions.pipe(_of_gpio_output()).subscribe(on_next=self._output_gpio)
 
-    def _output_gpio(self, gpio_output: GpioOutput):
-        relay = OutputDevice(
-            gpio_output["gpio_pin"], active_high=True, initial_value=False
-        )
-        relay.on()
-        time.sleep(GPIO_OUTPUT_TIMER)
-        relay.off()
-        relay.close()
+    def _output_gpio(self, gpio_output: GpioOutput) -> None:
+        pin = gpio_output["gpio_pin"]
+        if pin in self._pending:  # 已在排隊或澆水中，不重複排
+            logging.info("PIN %d 已在排隊或輸出中，略過", pin)
+            return
+        task = asyncio.create_task(self._run_output(pin))
+        self._pending[pin] = task
+        task.add_done_callback(lambda _: self._pending.pop(pin, None))
+
+    async def _run_output(self, pin: int) -> None:
+        try:
+            async with self._output_lock:  # 一次只開一個 output
+                with OutputDevice(pin, active_high=True, initial_value=False) as relay:
+                    relay.on()
+                    try:
+                        await asyncio.sleep(GPIO_OUTPUT_TIMER)
+                    finally:
+                        relay.off()
+        except Exception:
+            logging.exception("GPIO 輸出失敗: pin %d", pin)
 
 
 def _of_gpio_request() -> Callable[[Observable[SensorAction]], Observable[GpioRequest]]:

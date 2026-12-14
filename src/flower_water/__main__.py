@@ -15,7 +15,9 @@ from flower_water.service.moisture_manager import MoistureManager
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost/")
 POLL_INTERVAL = 10  # 秒
 DRY_THRESHOLD_PERCENT = 35  # 濕度低於這個 % 就澆水
-plant_id_map_gpio_pin = {"0": 17, "1": 18, "2": 27, "3": 22, "4": 23}
+plant_id_map_gpio_pin = {"0": 17, "1": 18, "2": 27}
+
+# plant_id_map_gpio_pin = {"0": 17, "1": 18, "2": 27, "3": 22, "4": 23}
 
 logging.basicConfig(
     filename="moisture_sensor.log",
@@ -63,13 +65,16 @@ async def main() -> None:
         await rabbit_queue.start()
         logging.info("flower-water started")
         # 定時輪詢會一直跑，同時也讓 main() 不會結束（取代原本的 asyncio.Future()）
-        num_of_plants = len(list(plant_id_map_gpio_pin))
-        for i in range(num_of_plants):
-            await poll_moisture(
-                get_sender(["REQUEST_MOISTURE"]),
-                get_dispatcher(["GPIO_OUTPUT"]),
-                plant_id=i,
+        await asyncio.gather(
+            *(
+                poll_moisture(
+                    get_sender(["REQUEST_MOISTURE"]),
+                    get_dispatcher(["GPIO_OUTPUT"]),
+                    plant_id=int(plant_id),
+                )
+                for plant_id in plant_id_map_gpio_pin
             )
+        )
     finally:
         await rb_client.close()
 
