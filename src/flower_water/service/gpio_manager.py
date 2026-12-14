@@ -40,10 +40,10 @@ class GpioManager:
         return gpio_level
 
     def _on_response(self, read_gpio: Callable[[GpioRequest], GpioLevel]):
-        self.actions.pipe(
-            _of_gpio_request(),
-            ops.map(
-                lambda req: self.dispatch(
+        def respond(req: GpioRequest) -> None:
+            # 例外一旦傳進 RxPY，整條訂閱會永久中斷，所以要在這裡接住
+            try:
+                self.dispatch(
                     gpio_input_reading(
                         {
                             "req_id": req["req_id"],
@@ -53,8 +53,10 @@ class GpioManager:
                         }
                     )
                 )
-            ),
-        ).subscribe()
+            except Exception:
+                logging.exception("讀取 GPIO 失敗: %r", req)
+
+        self.actions.pipe(_of_gpio_request()).subscribe(on_next=respond)
 
     def _on_output(self):
         self.actions.pipe(_of_gpio_output()).subscribe(on_next=self._output_gpio)

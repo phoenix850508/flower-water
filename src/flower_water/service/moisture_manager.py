@@ -1,4 +1,5 @@
 from collections.abc import Callable
+import logging
 from typing import cast
 
 from gpiozero import MCP3008
@@ -46,10 +47,10 @@ class MoistureManager:
         return max(0.0, min(100.0, pct))
 
     def _on_response(self, read_moisture: Callable[[MoistureRequest], float]):
-        self.actions.pipe(
-            _of_moisture_request(),
-            ops.map(
-                lambda req: self.dispatch(
+        def respond(req: MoistureRequest) -> None:
+            # 例外一旦傳進 RxPY，整條訂閱會永久中斷，所以要在這裡接住
+            try:
+                self.dispatch(
                     moisture_reading(
                         {
                             "req_id": req["req_id"],
@@ -59,8 +60,10 @@ class MoistureManager:
                         }
                     )
                 )
-            ),
-        ).subscribe()
+            except Exception:
+                logging.exception("讀取濕度感測器失敗: %r", req)
+
+        self.actions.pipe(_of_moisture_request()).subscribe(on_next=respond)
 
 
 def _of_moisture_request() -> (
