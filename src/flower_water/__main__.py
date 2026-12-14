@@ -62,8 +62,16 @@ async def main() -> None:
     gpio.start()
 
     try:
+        # log 只寫進檔案，所以另外 print 讓使用者在終端機看到啟動狀態
+        print("flower-water 啟動中，正在連線 RabbitMQ...", flush=True)
         await rabbit_queue.start()
         logging.info("flower-water started")
+        print(
+            f"flower-water 已啟動：監測 {len(plant_id_map_gpio_pin)} 盆植物，"
+            f"每 {POLL_INTERVAL} 秒檢查一次，濕度低於 {DRY_THRESHOLD_PERCENT}% 自動澆水"
+            "（按 Ctrl+C 結束）",
+            flush=True,
+        )
         # 定時輪詢會一直跑，同時也讓 main() 不會結束（取代原本的 asyncio.Future()）
         await asyncio.gather(
             *(
