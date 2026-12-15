@@ -84,6 +84,10 @@ async def main() -> None:
             )
         )
     finally:
+        # moisture.close() 是同步的（含 gc.collect），放最前面：就算後面的 await 被第二次 Ctrl+C 打斷，
+        # MCP3008 的 SPI 物件也已經回收，不會在結束時卡住
+        moisture.close()
+        await gpio.close()
         await rb_client.close()
 
 
