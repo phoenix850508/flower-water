@@ -13,7 +13,7 @@ from flower_water.service.gpio_manager import GpioManager
 from flower_water.service.moisture_manager import MoistureManager
 
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost/")
-POLL_INTERVAL = 10  # 秒
+POLL_INTERVAL = 60 * 60* 12  # 秒
 DRY_THRESHOLD_PERCENT = 35  # 濕度低於這個 % 就澆水
 plant_id_map_gpio_pin = {"0": 17, "1": 18, "2": 27}
 
