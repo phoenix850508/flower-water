@@ -93,10 +93,12 @@ class GpioManager:
             async with self._output_lock:  # 一次只開一個 output
                 relay = self._get_relay(pin)
                 relay.on()
+                logging.info("PIN %d relay on, value=%d", pin, relay.value)
                 try:
                     await asyncio.sleep(GPIO_OUTPUT_TIMER)
                 finally:
                     relay.off()
+                    logging.info("PIN %d relay off, value=%d", pin, relay.value)
         except Exception:
             logging.exception("GPIO 輸出失敗: pin %d", pin)
 
