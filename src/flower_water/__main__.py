@@ -1,6 +1,8 @@
 import asyncio
+import datetime as dt
 import logging
 import os
+import time
 import uuid
 
 from reactivex.subject import Subject
@@ -13,11 +15,17 @@ from flower_water.service.gpio_manager import GpioManager
 from flower_water.service.moisture_manager import MoistureManager
 
 RABBITMQ_URL = os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost/")
-POLL_INTERVAL = 60 * 60 * 12  # 秒
+POLL_INTERVAL = 60 * 60 * 1
+WATER_COOLDOWN = 60 * 60 * 24
+WATER_START = dt.time(7, 30)  # 只在系統時間 WATER_START ~ WATER_END 之間澆水
+WATER_END = dt.time(10, 30)
 DRY_THRESHOLD_PERCENT = 35  # 濕度低於這個 % 就澆水
 plant_id_map_gpio_pin = {"0": 17, "1": 18, "2": 27}
 
 # plant_id_map_gpio_pin = {"0": 17, "1": 18, "2": 27, "3": 22, "4": 23}
+
+# gpio pin -> 上次澆水的時間；用 time.monotonic()，不受系統校時影響
+_last_watered: dict[int, float] = {}
 
 logging.basicConfig(
     filename="moisture_sensor.log",
@@ -68,7 +76,9 @@ async def main() -> None:
         logging.info("flower-water started")
         print(
             f"flower-water 已啟動：監測 {len(plant_id_map_gpio_pin)} 盆植物，"
-            f"每 {POLL_INTERVAL} 秒檢查一次，濕度低於 {DRY_THRESHOLD_PERCENT}% 自動澆水"
+            f"每 {POLL_INTERVAL} 秒檢查一次，濕度低於 {DRY_THRESHOLD_PERCENT}% 自動澆水，"
+            f"只在 {WATER_START:%H:%M} ~ {WATER_END:%H:%M} 澆，"
+            f"澆過後 {WATER_COOLDOWN} 秒內不再澆"
             "（按 Ctrl+C 結束）",
             flush=True,
         )
@@ -117,10 +127,28 @@ async def poll_moisture(send: SendFunc, dispatch: DispatchFunc, plant_id: int) -
 def water_when_dry(
     dispatch: DispatchFunc, moisture_value: float, gpio_pin: int
 ) -> None:
-    if moisture_value < DRY_THRESHOLD_PERCENT:
+    if moisture_value < DRY_THRESHOLD_PERCENT and can_water_now(gpio_pin):
         watering = gpio_output({"gpio_pin": gpio_pin, "output": "HIGH"})
         logging.info("土壤太乾 (%.1f%%)，開始澆水", moisture_value)
         dispatch(watering)
+        _last_watered[gpio_pin] = time.monotonic()
+
+
+def can_water_now(gpio_pin: int) -> bool:
+    """現在在澆水時段內，而且這個泵在 WATER_COOLDOWN 內沒澆過水，才可以澆。"""
+    if not WATER_START <= dt.datetime.now().time() <= WATER_END:
+        logging.info("PIN %d 不在澆水時段，略過澆水", gpio_pin)
+        return False
+
+    last_watered = _last_watered.get(gpio_pin)
+    if last_watered is None:
+        return True
+
+    elapsed = time.monotonic() - last_watered
+    if elapsed < WATER_COOLDOWN:
+        logging.info("PIN %d 在 %.1f 小時前澆過水，略過澆水", gpio_pin, elapsed / 3600)
+        return False
+    return True
 
 
 def run() -> None:
