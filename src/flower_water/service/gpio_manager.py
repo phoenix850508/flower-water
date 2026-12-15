@@ -13,7 +13,7 @@ from flower_water.type.gpio import GpioOutput, GpioRequest
 from gpiozero import OutputDevice
 
 GpioLevel = Literal["HIGH", "LOW"]
-GPIO_OUTPUT_TIMER = 7
+GPIO_OUTPUT_TIMER = 1
 
 
 class GpioManager:

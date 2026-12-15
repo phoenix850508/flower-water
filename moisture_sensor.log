@@ -1,2 +1,153 @@
-2026-12-07 11:30:59,151 - ERROR - error when creating transport: <AMQPConnectionError: ("Multiple exceptions: [Errno 61] Connect call failed ('::1', 5672, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5672)",)>
-2026-12-07 11:30:59,151 - INFO - Connection to amqp://guest:******@localhost/ closed. Reconnecting after 5 seconds.
+2026-12-14 22:01:34,581 - INFO - flower-water started
+2026-12-14 22:01:34,903 - INFO - moisture: {'req_id': '049c324abebe41078d74df626bd02ee9', 'req_type': 'RES', 'plant_id': 0, 'moisture': 34.45593036148262, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:34,904 - INFO - 土壤太乾 (34.5%)，開始澆水
+2026-12-14 22:01:34,904 - INFO - moisture: {'req_id': 'ca112760f3b94c14a1d47ae9919b63d4', 'req_type': 'RES', 'plant_id': 1, 'moisture': 20.355372814600805, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:34,904 - INFO - 土壤太乾 (20.4%)，開始澆水
+2026-12-14 22:01:34,904 - INFO - moisture: {'req_id': '8d7c6cf3870a414fb9817ddea1caf4a7', 'req_type': 'RES', 'plant_id': 2, 'moisture': 11.924111601001353, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:34,904 - INFO - 土壤太乾 (11.9%)，開始澆水
+2026-12-14 22:01:45,215 - INFO - moisture: {'req_id': '303a1bcb87fc4b0eb7724af6a188d644', 'req_type': 'RES', 'plant_id': 0, 'moisture': 34.60129693413093, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:45,215 - INFO - 土壤太乾 (34.6%)，開始澆水
+2026-12-14 22:01:45,215 - INFO - moisture: {'req_id': 'b9729b08369e4477bff7c70a5626acc3', 'req_type': 'RES', 'plant_id': 1, 'moisture': 20.646105959897362, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:45,215 - INFO - 土壤太乾 (20.6%)，開始澆水
+2026-12-14 22:01:45,215 - INFO - moisture: {'req_id': '91658820806a47a594dac92158301531', 'req_type': 'RES', 'plant_id': 2, 'moisture': 11.924111601001353, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:45,215 - INFO - 土壤太乾 (11.9%)，開始澆水
+2026-12-14 22:01:55,529 - INFO - moisture: {'req_id': '2a05193145d943c695a6bf82157013ff', 'req_type': 'RES', 'plant_id': 0, 'moisture': 34.892030079427435, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:55,529 - INFO - 土壤太乾 (34.9%)，開始澆水
+2026-12-14 22:01:55,529 - INFO - moisture: {'req_id': '4d66c67e02814cc9bc33acd0e3b42914', 'req_type': 'RES', 'plant_id': 1, 'moisture': 50.88235307073673, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:55,529 - INFO - moisture: {'req_id': '3200b160f2234b6ca117cf2bdd18ab56', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:01:55,529 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:02:05,852 - INFO - moisture: {'req_id': '629cad389cd445e584031ef30bf7cd58', 'req_type': 'RES', 'plant_id': 0, 'moisture': 34.892030079427435, 'type': 'READ_MOISTURE'}
+2026-12-14 22:02:05,853 - INFO - 土壤太乾 (34.9%)，開始澆水
+2026-12-14 22:02:05,853 - INFO - moisture: {'req_id': 'c3d699e3c50342808b7d0a3c6d9d24a9', 'req_type': 'RES', 'plant_id': 1, 'moisture': 43.32329129302685, 'type': 'READ_MOISTURE'}
+2026-12-14 22:02:05,853 - INFO - moisture: {'req_id': 'db9e785c50714407811e2777a90b0868', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:02:05,853 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:02:16,170 - INFO - moisture: {'req_id': '090ebb0747fe4c1ca566c67fd9cc59c2', 'req_type': 'RES', 'plant_id': 0, 'moisture': 35.0373966520757, 'type': 'READ_MOISTURE'}
+2026-12-14 22:02:16,170 - INFO - moisture: {'req_id': 'b12ba2e142c94972b2660252787da64f', 'req_type': 'RES', 'plant_id': 1, 'moisture': 41.86962556654421, 'type': 'READ_MOISTURE'}
+2026-12-14 22:02:16,170 - INFO - moisture: {'req_id': '76e6cd07d8af4ba3bf73a08d549c7368', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:02:16,171 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:04:12,065 - INFO - flower-water started
+2026-12-14 22:04:12,422 - INFO - moisture: {'req_id': '8bd16c583a274f4480ca417a2dcb8747', 'req_type': 'RES', 'plant_id': 0, 'moisture': 35.47349637002048, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:12,426 - INFO - moisture: {'req_id': '9aa20b865aa543b1b394f0d921344a1d', 'req_type': 'RES', 'plant_id': 1, 'moisture': 36.34569580591008, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:12,430 - INFO - moisture: {'req_id': '653e656b7923402c998847a17e31b6ad', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:12,431 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:04:22,742 - INFO - moisture: {'req_id': 'a0a7648ac39d4f3aaf6cb257c047ee15', 'req_type': 'RES', 'plant_id': 0, 'moisture': 35.47349637002048, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:22,742 - INFO - moisture: {'req_id': 'a98d0ee5b52b4cd282e0098b11657798', 'req_type': 'RES', 'plant_id': 1, 'moisture': 36.05496266061357, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:22,742 - INFO - moisture: {'req_id': 'f39e9c0c582647819b37c2103c8f9d7e', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:22,742 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:04:33,087 - INFO - moisture: {'req_id': '0d5c9836651547d4b9cedbbbed93fd78', 'req_type': 'RES', 'plant_id': 0, 'moisture': 35.47349637002048, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:33,088 - INFO - moisture: {'req_id': 'c6b6f5541a4d45319de04cf831888b52', 'req_type': 'RES', 'plant_id': 1, 'moisture': 36.05496266061357, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:33,088 - INFO - moisture: {'req_id': '45ce9cb9b8864e72944af4b36f0c9929', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:33,088 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:04:43,400 - INFO - moisture: {'req_id': 'efc556e3a1f342e4908b3f2722749cad', 'req_type': 'RES', 'plant_id': 0, 'moisture': 35.61886294266877, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:43,400 - INFO - moisture: {'req_id': 'b344608e8cb84838b09e391940e923de', 'req_type': 'RES', 'plant_id': 1, 'moisture': 36.05496266061357, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:43,400 - INFO - moisture: {'req_id': 'b7d3532ce6324afeb0d3767cd3b30a7f', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.505577891594468, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:43,400 - INFO - 土壤太乾 (12.5%)，開始澆水
+2026-12-14 22:04:53,719 - INFO - moisture: {'req_id': 'bc3a72bfd5af4869993ec8a997478ccd', 'req_type': 'RES', 'plant_id': 0, 'moisture': 93.47475885667869, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:53,720 - INFO - moisture: {'req_id': 'eee382417032403e927df2e067f684d1', 'req_type': 'RES', 'plant_id': 1, 'moisture': 36.05496266061357, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:53,721 - INFO - moisture: {'req_id': '995e8c8872c84f8f83b2d0aba8f39407', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.505577891594468, 'type': 'READ_MOISTURE'}
+2026-12-14 22:04:53,721 - INFO - 土壤太乾 (12.5%)，開始澆水
+2026-12-14 22:13:29,711 - WARNING - Cancelling cause reader exited abnormally
+Traceback (most recent call last):
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 178, in get_frame
+    fp.write(await self.reader.readexactly(1))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/streams.py", line 750, in readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 1 expected bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 738, in __reader
+    async for weight, channel, frame in frame_receiver:
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 232, in __anext__
+    return await self.get_frame()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 204, in get_frame
+    raise AMQPConnectionError(
+aiormq.exceptions.AMQPConnectionError: Server connection unexpectedly closed. Read 0 bytes but 1 bytes expected
+2026-12-14 22:13:29,716 - INFO - Connection to amqp://guest:******@localhost/ closed. Reconnecting after 5 seconds.
+2026-12-14 22:13:36,434 - INFO - flower-water started
+2026-12-14 22:13:36,759 - INFO - moisture: {'req_id': '71fae691b8e546b992d68dd86c12edf1', 'req_type': 'RES', 'plant_id': 0, 'moisture': 36.34569580591008, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:36,759 - INFO - moisture: {'req_id': '1534a85163404f8eabf619aeec5c768a', 'req_type': 'RES', 'plant_id': 1, 'moisture': 33.729097498241316, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:36,760 - INFO - 土壤太乾 (33.7%)，開始澆水
+2026-12-14 22:13:36,760 - INFO - moisture: {'req_id': '9a3b935b0ca047788f10fdc2de6fc92e', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:36,760 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:13:47,077 - INFO - moisture: {'req_id': '7646a08277d04d4d84664c8cd2890e00', 'req_type': 'RES', 'plant_id': 0, 'moisture': 36.6364289512066, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:47,077 - INFO - moisture: {'req_id': 'e8bd89d3e8d545d0a0dcc960aa0fc432', 'req_type': 'RES', 'plant_id': 1, 'moisture': 33.729097498241316, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:47,077 - INFO - 土壤太乾 (33.7%)，開始澆水
+2026-12-14 22:13:47,077 - INFO - moisture: {'req_id': 'a2afb0accdf343fea4d7285639401fc9', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.21484474629787, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:47,077 - INFO - 土壤太乾 (12.2%)，開始澆水
+2026-12-14 22:13:57,396 - INFO - moisture: {'req_id': '3b0d86a914d24651ad5629bc761f76e7', 'req_type': 'RES', 'plant_id': 0, 'moisture': 36.6364289512066, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:57,396 - INFO - moisture: {'req_id': '9889121251154ff6bcc10365213f6e2d', 'req_type': 'RES', 'plant_id': 1, 'moisture': 33.729097498241316, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:57,396 - INFO - 土壤太乾 (33.7%)，開始澆水
+2026-12-14 22:13:57,396 - INFO - moisture: {'req_id': '03c0d05eb8db462c8597a538806b5552', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.505577891594468, 'type': 'READ_MOISTURE'}
+2026-12-14 22:13:57,396 - INFO - 土壤太乾 (12.5%)，開始澆水
+2026-12-14 22:14:07,709 - INFO - moisture: {'req_id': '7e815447c3c947189e2b6a152da20006', 'req_type': 'RES', 'plant_id': 0, 'moisture': 36.927162096503196, 'type': 'READ_MOISTURE'}
+2026-12-14 22:14:07,710 - INFO - moisture: {'req_id': '6358e8920d67499a8f5364a212a6fd21', 'req_type': 'RES', 'plant_id': 1, 'moisture': 33.87446407088957, 'type': 'READ_MOISTURE'}
+2026-12-14 22:14:07,711 - INFO - 土壤太乾 (33.9%)，開始澆水
+2026-12-14 22:14:07,712 - INFO - moisture: {'req_id': 'fa560e155dc6438f813a70942f8d21c2', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.505577891594468, 'type': 'READ_MOISTURE'}
+2026-12-14 22:14:07,712 - INFO - 土壤太乾 (12.5%)，開始澆水
+2026-12-14 22:14:18,029 - INFO - moisture: {'req_id': 'e73938a992754091a09b1364040cd1e7', 'req_type': 'RES', 'plant_id': 0, 'moisture': 36.927162096503196, 'type': 'READ_MOISTURE'}
+2026-12-14 22:14:18,029 - INFO - moisture: {'req_id': '624c6320ba4b452d999f0defbb743425', 'req_type': 'RES', 'plant_id': 1, 'moisture': 34.01983064353783, 'type': 'READ_MOISTURE'}
+2026-12-14 22:14:18,029 - INFO - 土壤太乾 (34.0%)，開始澆水
+2026-12-14 22:14:18,029 - INFO - moisture: {'req_id': 'f051694e82af4df29b981054c9faa1df', 'req_type': 'RES', 'plant_id': 2, 'moisture': 12.360211318946188, 'type': 'READ_MOISTURE'}
+2026-12-14 22:14:18,029 - INFO - 土壤太乾 (12.4%)，開始澆水
+2026-12-14 22:23:06,138 - WARNING - Cancelling cause reader exited abnormally
+Traceback (most recent call last):
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 178, in get_frame
+    fp.write(await self.reader.readexactly(1))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/streams.py", line 750, in readexactly
+    raise exceptions.IncompleteReadError(incomplete, n)
+asyncio.exceptions.IncompleteReadError: 0 bytes read on a total of 1 expected bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 738, in __reader
+    async for weight, channel, frame in frame_receiver:
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 232, in __anext__
+    return await self.get_frame()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/steve/sutao/flower-water/.venv/lib/python3.12/site-packages/aiormq/connection.py", line 204, in get_frame
+    raise AMQPConnectionError(
+aiormq.exceptions.AMQPConnectionError: Server connection unexpectedly closed. Read 0 bytes but 1 bytes expected
+2026-12-14 22:23:06,141 - INFO - Connection to amqp://guest:******@localhost/ closed. Reconnecting after 5 seconds.
+2026-12-14 22:23:18,356 - INFO - flower-water started
+2026-12-14 22:23:18,686 - INFO - moisture: {'req_id': '43af6ad51a64435892487fd4ed101afd', 'req_type': 'RES', 'plant_id': 0, 'moisture': 38.0900946776893, 'type': 'READ_MOISTURE'}
+2026-12-14 22:23:18,687 - INFO - moisture: {'req_id': '10f3fd88e2d14a08bbbbb05c990f31e8', 'req_type': 'RES', 'plant_id': 1, 'moisture': 39.54376040417194, 'type': 'READ_MOISTURE'}
+2026-12-14 22:23:18,689 - INFO - moisture: {'req_id': '59b7b97f675d4332a51e5ee40636e535', 'req_type': 'RES', 'plant_id': 2, 'moisture': 21.51830539578691, 'type': 'READ_MOISTURE'}
+2026-12-14 22:23:18,690 - INFO - 土壤太乾 (21.5%)，開始澆水
+2026-12-14 22:24:51,068 - INFO - flower-water started
+2026-12-14 22:24:51,424 - INFO - moisture: {'req_id': '31c4e5702f3f459086f0884981583ae9', 'req_type': 'RES', 'plant_id': 0, 'moisture': 37.799361532392744, 'type': 'READ_MOISTURE'}
+2026-12-14 22:24:51,424 - INFO - moisture: {'req_id': 'aa30e504beca459db7923388b02c6a6a', 'req_type': 'RES', 'plant_id': 1, 'moisture': 39.25302725887542, 'type': 'READ_MOISTURE'}
+2026-12-14 22:24:51,425 - INFO - moisture: {'req_id': '07c1b8948b044a6d93cd8087ae0ef2e6', 'req_type': 'RES', 'plant_id': 2, 'moisture': 21.51830539578691, 'type': 'READ_MOISTURE'}
+2026-12-14 22:24:51,425 - INFO - 土壤太乾 (21.5%)，開始澆水
+2026-12-14 22:25:06,844 - INFO - flower-water started
+2026-12-14 22:25:07,217 - INFO - moisture: {'req_id': '5c008d79c0ea45aea4d96dc14036af7a', 'req_type': 'RES', 'plant_id': 0, 'moisture': 38.0900946776893, 'type': 'READ_MOISTURE'}
+2026-12-14 22:25:07,217 - INFO - moisture: {'req_id': '5532d66fa242403c8ede9af13fc691c4', 'req_type': 'RES', 'plant_id': 1, 'moisture': 39.25302725887542, 'type': 'READ_MOISTURE'}
+2026-12-14 22:25:07,221 - INFO - moisture: {'req_id': '850bb9f6cd2d46beb3c89c7e76abe42c', 'req_type': 'RES', 'plant_id': 2, 'moisture': 21.80903854108351, 'type': 'READ_MOISTURE'}
+2026-12-14 22:25:07,221 - INFO - 土壤太乾 (21.8%)，開始澆水
+2026-12-14 22:26:22,505 - INFO - flower-water started
+2026-12-14 22:26:22,860 - INFO - moisture: {'req_id': '70e16471c65441ffa735c6762c3bb1ca', 'req_type': 'RES', 'plant_id': 0, 'moisture': 37.799361532392744, 'type': 'READ_MOISTURE'}
+2026-12-14 22:26:22,861 - INFO - moisture: {'req_id': '52f6809abee54f7f8160036e86df41e2', 'req_type': 'RES', 'plant_id': 1, 'moisture': 38.96229411357885, 'type': 'READ_MOISTURE'}
+2026-12-14 22:26:22,861 - INFO - moisture: {'req_id': 'e6224a7c2bf944a4b6c4e8149a920f94', 'req_type': 'RES', 'plant_id': 2, 'moisture': 21.51830539578691, 'type': 'READ_MOISTURE'}
+2026-12-14 22:26:22,861 - INFO - 土壤太乾 (21.5%)，開始澆水
+2026-12-14 22:26:40,223 - INFO - flower-water started
+2026-12-14 22:26:40,566 - INFO - moisture: {'req_id': '5cb7b094895040ad8cc3f3ee78fc3eb1', 'req_type': 'RES', 'plant_id': 0, 'moisture': 38.0900946776893, 'type': 'READ_MOISTURE'}
+2026-12-14 22:26:40,567 - INFO - moisture: {'req_id': '35bc815465a146b589dda75426c0afd6', 'req_type': 'RES', 'plant_id': 1, 'moisture': 38.96229411357885, 'type': 'READ_MOISTURE'}
+2026-12-14 22:26:40,567 - INFO - moisture: {'req_id': 'bdd68d80773c4640b222f5c9594ee0d8', 'req_type': 'RES', 'plant_id': 2, 'moisture': 73.55953840386621, 'type': 'READ_MOISTURE'}
+2026-12-14 22:27:22,811 - INFO - flower-water started
+2026-12-14 22:27:23,170 - INFO - moisture: {'req_id': 'f3e56c58f4d94a49879d5d9e78ca4892', 'req_type': 'RES', 'plant_id': 0, 'moisture': 36.781795523854896, 'type': 'READ_MOISTURE'}
+2026-12-14 22:27:23,173 - INFO - moisture: {'req_id': 'cf3c45472f06411c8e27c243c501701d', 'req_type': 'RES', 'plant_id': 1, 'moisture': 39.54376040417194, 'type': 'READ_MOISTURE'}
+2026-12-14 22:27:23,173 - INFO - moisture: {'req_id': 'da8d6b141c3942b79a7affc2f5c8a403', 'req_type': 'RES', 'plant_id': 2, 'moisture': 43.32329129302685, 'type': 'READ_MOISTURE'}
+2026-12-14 22:27:32,007 - INFO - flower-water started
+2026-12-14 22:27:32,370 - INFO - moisture: {'req_id': 'b15ac757a1bd4c00b7f7aa77ca4a51c7', 'req_type': 'RES', 'plant_id': 0, 'moisture': 36.927162096503196, 'type': 'READ_MOISTURE'}
+2026-12-14 22:27:32,370 - INFO - moisture: {'req_id': '0d90e68c55034f10aecb44304cf2e68c', 'req_type': 'RES', 'plant_id': 1, 'moisture': 39.834493549468455, 'type': 'READ_MOISTURE'}
+2026-12-14 22:27:32,371 - INFO - moisture: {'req_id': '434198d730124e65b08455e981488f72', 'req_type': 'RES', 'plant_id': 2, 'moisture': 41.28815927595112, 'type': 'READ_MOISTURE'}
+2026-12-15 08:25:16,159 - INFO - flower-water started
+2026-12-15 08:25:16,519 - INFO - moisture: {'req_id': '87c509aa3f584490a66f23e8d1a46755', 'req_type': 'RES', 'plant_id': 0, 'moisture': 38.96229411357885, 'type': 'READ_MOISTURE'}
+2026-12-15 08:25:16,523 - INFO - moisture: {'req_id': '51c07ccdd1b74c4182b9e54ead4dc754', 'req_type': 'RES', 'plant_id': 1, 'moisture': 29.51346689144157, 'type': 'READ_MOISTURE'}
+2026-12-15 08:25:16,524 - INFO - 土壤太乾 (29.5%)，開始澆水
+2026-12-15 08:25:16,524 - INFO - moisture: {'req_id': 'f7cf012d835a4c8381c2adb358917375', 'req_type': 'RES', 'plant_id': 2, 'moisture': 35.76422951531705, 'type': 'READ_MOISTURE'}
